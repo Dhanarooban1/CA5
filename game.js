@@ -1,3 +1,4 @@
+
 window.onload = function () {
   generateNewQuestion();
   startTimer();
@@ -9,7 +10,7 @@ function generateNewQuestion() {
   var pre = document.querySelector("pre");
   pre.textContent = "";
   var delay = 30;
-  // Use a while loop to iterate until the end of the text
+  
   while (index < text.length) {
     var CHAR = text[index];
     (function (CHAR) {
@@ -25,7 +26,6 @@ let scoreselement = document.getElementById("score");
 let answer = 0;
 let score = 0;
 let time = 60;
-
 let data = [
   // 1
   {
@@ -129,6 +129,7 @@ let data = [
   },
 ];
 
+
 function generateTopic() {
   const randomIndex = Math.floor(Math.random() * data.length);
   let topic = data[randomIndex];
@@ -171,11 +172,11 @@ function clickOnImage(e) {
 
   if (answer == e.target.id) {
     console.log("correct answer");
-    // time = 10;
+
     score = score + 1;
     time += 5;
     generateNewQuestion();
-    // startTimer();
+
     scoreselement.innerText = score;
   } else {
     localStorage.setItem("scoren", score);
